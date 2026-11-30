@@ -1,0 +1,444 @@
+{
+  "dashboardMetadata": {
+    "name": "VS Code Example Python Extension",
+    "shared": true,
+    "owner": "Dynatrace",
+    "tags": [
+      "Overview",
+      "Extension"
+    ],
+    "preset": true,
+    "popularity": 1
+  },
+  "tiles": [
+    {
+      "name": "Markdown",
+      "nameSize": "",
+      "tileType": "MARKDOWN",
+      "configured": true,
+      "bounds": {
+        "top": 0,
+        "left": 152,
+        "width": 1254,
+        "height": 76
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "markdown": "# Extension Monitoring Overview\n***"
+    },
+    {
+      "name": "Image",
+      "nameSize": "",
+      "tileType": "IMAGE",
+      "configured": true,
+      "bounds": {
+        "top": 0,
+        "left": 0,
+        "width": 152,
+        "height": 152
+      },
+      "tileFilter": {},
+      "image": "data:image/webp;base64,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"
+    },
+    {
+      "name": "Markdown",
+      "tileType": "MARKDOWN",
+      "configured": true,
+      "bounds": {
+        "top": 152,
+        "left": 0,
+        "width": 304,
+        "height": 38
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "markdown": "## Currently monitoring\n"
+    },
+    {
+      "name": "Markdown",
+      "nameSize": "",
+      "tileType": "MARKDOWN",
+      "configured": true,
+      "bounds": {
+        "top": 76,
+        "left": 152,
+        "width": 1254,
+        "height": 76
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "markdown": "## ⚙️ [Configure extension](/ui/hub/ext/custom:python-vscode-example)\n## 🔗 Navigate to entities: [SQLite Host](ui/entity/list/sqlite:host) | [SQLite Database](ui/entity/list/sqlite:database)"
+    },
+    {
+      "name": "Title SQLite Database",
+      "tileType": "MARKDOWN",
+      "configured": true,
+      "bounds": {
+        "top": 342,
+        "left": 0,
+        "width": 1406,
+        "height": 38
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "markdown": "## SQLite Database"
+    },
+    {
+      "name": "SQLite Database",
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 190,
+        "left": 152,
+        "width": 152,
+        "height": 152
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "customName": "Single value",
+      "queries": [
+        {
+          "id": "A",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "metricSelector": "python_vscode.example.sqlite.rows:splitBy(\"dt.entity.sqlite:database\"):auto:splitBy():count",
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "SINGLE_VALUE",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "COLUMN"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "displayName": "",
+            "visible": true
+          },
+          "yAxes": [
+            {
+              "displayName": "",
+              "visible": true,
+              "min": "AUTO",
+              "max": "AUTO",
+              "position": "LEFT",
+              "queryIds": [
+                "A"
+              ],
+              "defaultAxis": true
+            }
+          ]
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "singleValueSettings": {
+          "showSparkLine": false
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "rules": [
+              {
+                "color": "#7dc540"
+              },
+              {
+                "color": "#f5d30f"
+              },
+              {
+                "color": "#dc172a"
+              }
+            ],
+            "visible": true
+          }
+        ],
+        "tableSettings": {
+          "hiddenColumns": []
+        },
+        "graphChartSettings": {
+          "connectNulls": false
+        },
+        "honeycombSettings": {
+          "showHive": true,
+          "showLegend": true,
+          "showLabels": false
+        }
+      },
+      "metricExpressions": [
+        "resolution=Inf&(python_vscode.example.sqlite.rows:splitBy(\"dt.entity.sqlite:database\"):auto:splitBy():count):limit(100):names"
+      ]
+    },
+    {
+      "name": "Example SQLite Rows",
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 380,
+        "left": 570,
+        "width": 418,
+        "height": 266
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "customName": "Data explorer results",
+      "queries": [
+        {
+          "id": "A",
+          "metric": "python_vscode.example.sqlite.rows",
+          "spaceAggregation": "AVG",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [
+            "dt.entity.sqlite:database"
+          ],
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "GRAPH_CHART",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "properties": {
+              "color": "DEFAULT"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "rules": [
+              {
+                "color": "#7dc540"
+              },
+              {
+                "color": "#f5d30f"
+              },
+              {
+                "color": "#dc172a"
+              }
+            ],
+            "visible": true
+          }
+        ],
+        "tableSettings": {
+          "hiddenColumns": []
+        },
+        "graphChartSettings": {
+          "connectNulls": false
+        },
+        "honeycombSettings": {
+          "showHive": true,
+          "showLegend": true,
+          "showLabels": false
+        }
+      },
+      "metricExpressions": [
+        "resolution=null&(python_vscode.example.sqlite.rows:splitBy(\"dt.entity.sqlite:database\"):avg:sort(value(avg,descending)):limit(20)):limit(100):names"
+      ]
+    },
+    {
+      "name": "SQLite Host",
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 190,
+        "left": 0,
+        "width": 152,
+        "height": 152
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "customName": "Single value",
+      "queries": [
+        {
+          "id": "A",
+          "spaceAggregation": "AUTO",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [],
+          "metricSelector": "python_vscode.example.sqlite.rows:splitBy(\"dt.entity.sqlite:host\"):auto:splitBy():count",
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "SINGLE_VALUE",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "properties": {
+              "color": "DEFAULT",
+              "seriesType": "COLUMN"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "singleValueSettings": {
+          "showTrend": false,
+          "showSparkLine": false,
+          "linkTileColorToThreshold": false
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "rules": [
+              {
+                "color": "#7dc540"
+              },
+              {
+                "color": "#f5d30f"
+              },
+              {
+                "color": "#dc172a"
+              }
+            ],
+            "visible": true
+          }
+        ],
+        "tableSettings": {
+          "hiddenColumns": []
+        },
+        "graphChartSettings": {
+          "connectNulls": false
+        },
+        "honeycombSettings": {
+          "showHive": true,
+          "showLegend": true,
+          "showLabels": false
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(python_vscode.example.sqlite.rows:splitBy(\"dt.entity.sqlite:host\"):auto:splitBy():count):limit(100):names"
+      ]
+    },
+    {
+      "name": "SQLite Database",
+      "tileType": "DATA_EXPLORER",
+      "configured": true,
+      "bounds": {
+        "top": 380,
+        "left": 0,
+        "width": 570,
+        "height": 266
+      },
+      "tileFilter": {},
+      "isAutoRefreshDisabled": false,
+      "customName": "Table",
+      "queries": [
+        {
+          "id": "A",
+          "metric": "python_vscode.example.sqlite.rows",
+          "spaceAggregation": "AVG",
+          "timeAggregation": "DEFAULT",
+          "splitBy": [
+            "dt.entity.sqlite:database",
+            "dt.entity.sqlite:host"
+          ],
+          "sortBy": "DESC",
+          "sortByDimension": "",
+          "filterBy": {
+            "nestedFilters": [],
+            "criteria": []
+          },
+          "limit": 20,
+          "rate": "NONE",
+          "enabled": true
+        }
+      ],
+      "visualConfig": {
+        "type": "TABLE",
+        "global": {},
+        "rules": [
+          {
+            "matcher": "A:",
+            "properties": {
+              "color": "DEFAULT"
+            },
+            "seriesOverrides": []
+          }
+        ],
+        "axes": {
+          "xAxis": {
+            "visible": true
+          },
+          "yAxes": []
+        },
+        "heatmapSettings": {
+          "yAxis": "VALUE"
+        },
+        "thresholds": [
+          {
+            "axisTarget": "LEFT",
+            "columnId": "Example SQLite Rows",
+            "rules": [
+              {
+                "color": "#7dc540"
+              },
+              {
+                "color": "#f5d30f"
+              },
+              {
+                "color": "#dc172a"
+              }
+            ],
+            "queryId": "A",
+            "visible": true
+          }
+        ],
+        "tableSettings": {
+          "hiddenColumns": [
+            "A:dt.entity.sqlite:database.name",
+            "A:dt.entity.sqlite:host.name"
+          ]
+        },
+        "graphChartSettings": {
+          "connectNulls": false
+        },
+        "honeycombSettings": {
+          "showHive": true,
+          "showLegend": true,
+          "showLabels": false
+        }
+      },
+      "queriesSettings": {
+        "resolution": ""
+      },
+      "metricExpressions": [
+        "resolution=Inf&(python_vscode.example.sqlite.rows:splitBy(\"dt.entity.sqlite:database\",\"dt.entity.sqlite:host\"):avg:sort(value(avg,descending)):limit(20)):names"
+      ]
+    }
+  ]
+}
