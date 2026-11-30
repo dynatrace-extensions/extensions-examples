@@ -1,0 +1,47 @@
+#                      Minimal Example Extension - JMX
+# ==================================================================================================
+# Dynatrace documentation for the data source: https://docs.dynatrace.com/docs/shortlink/jmx-extensions-reference
+# For general extension yaml documentation: https://docs.dynatrace.com/docs/shortlink/extension-yaml
+#
+# This is a minimal example of how to ingest data. It is not meant to be comprehensive, but rather
+# provide a useful starting point to creating custom extensions.
+#
+# NOTE: For best results, work with these examples using the VS Code Dynatrace Extensions Add-On.
+# https://marketplace.visualstudio.com/items?itemName=DynatracePlatformExtensions.dynatrace-extensions
+# ==================================================================================================
+
+# Custom extensions must start with the `custom:` prefix.
+name: custom:jmx-vscode-example
+version: "0.0.1"
+minDynatraceVersion: "1.318.0"
+author:
+  name: "Your Name Here" 
+
+# Define metadata for the metrics that will be ingested.
+metrics:
+  # Its a good practice to name metric keys with a prefix that relates to the extension's name/function.
+  - key: jmx_example.BytesOutPerSec.OneMinuteRate
+    # While not required, metadata is useful for viewing metric descriptions in the UI, and allows for intelligent formatting of units in DQL Tables or dashboard charts for example.
+    # See https://docs.dynatrace.com/docs/shortlink/wmi-extensions-reference#metric-metadata for more details.
+    metadata:
+      displayName: Kafka Broker - Outgoing byte rate
+      description: The rate at which data sent from other brokers is consumed by the follower broker.
+      # Available units can be browsed with the 'auto-complete' functionality of VS Code using the Dynatrace Extensions Add-On.
+      unit: BytePerSecond
+
+# This node defines the data source that will be used for gathering data
+jmx:
+  groups:
+    - group: jmx
+      subgroups:
+        - subgroup: Server 
+          # See https://docs.dynatrace.com/docs/shortlink/jmx-extensions-reference
+          # for more details on the syntax of collecting metrics and dimensions.
+          query: kafka.server:type=BrokerTopicMetrics,name=BytesOutPerSec,topic=*
+          dimensions:
+            - key: topic
+              value: property:topic
+          metrics:
+            - key: jmx_example.BytesOutPerSec.OneMinuteRate
+              value: attribute:OneMinuteRate
+              type: gauge

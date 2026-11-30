@@ -1,0 +1,47 @@
+#                      Minimal Example Extension - WMI
+# ==================================================================================================
+# Dynatrace documentation for the data source: https://docs.dynatrace.com/docs/shortlink/wmi-extensions-reference
+# For general extension yaml documentation: https://docs.dynatrace.com/docs/shortlink/extension-yaml
+#
+# This is a minimal example of how to ingest data. It is not meant to be comprehensive, but rather
+# provide a useful starting point to creating custom extensions.
+#
+# NOTE: For best results, work with these examples using the VS Code Dynatrace Extensions Add-On.
+# https://marketplace.visualstudio.com/items?itemName=DynatracePlatformExtensions.dynatrace-extensions
+# ==================================================================================================
+
+# Custom extensions must start with the `custom:` prefix.
+name: custom:wmi-vscode-example
+version: "0.0.1"
+minDynatraceVersion: "1.318.0"
+author:
+  # This can be the name of an organization or an actual name.
+  name: "Your Name Here"
+# Define metadata for the metrics that will be ingested.
+metrics:
+  # Its a good practice to name metric keys with a prefix that relates to the extension's name/function.
+  - key: wmi_example.host.cpu.time.processor
+    # While not required, metadata is useful for viewing metric descriptions in the UI, and allows for intelligent formatting of units in DQL Tables or dashboard charts for example.
+    # See https://docs.dynatrace.com/docs/shortlink/wmi-extensions-reference#metric-metadata for more details.
+    metadata:
+      displayName: Used processor time
+      description: Percent of used processor time
+      # Available units can be browsed with the 'auto-complete' functionality of VS Code using the Dynatrace Extensions Add-On.
+      unit: Percent
+# This node defines the data source that will be used for gathering data.      
+wmi:
+  - group: Host
+    interval:
+      minutes: 1
+    subgroups:
+      - subgroup: CPU
+        # This is a WMI query. For more info on how to structure these for use in a custom extension, see: https://docs.dynatrace.com/docs/shortlink/wmi-extensions-reference#wql-queries
+        query: SELECT Name, PercentProcessorTime, PercentIdleTime, PercentUserTime FROM Win32_PerfFormattedData_PerfOS_Processor WHERE Name LIKE '_Total'
+        metrics:
+          - key: wmi_example.host.cpu.time.processor
+            # The `column` keyword indicates that the value of this metric will be fetched from the `PercentProcessorTime` field defined in the above query.            
+            value: column:PercentProcessorTime
+        dimensions:
+          - key: host.cpu.id
+            # The dimension value is sourced from the above WMI query.
+            value: column:Name

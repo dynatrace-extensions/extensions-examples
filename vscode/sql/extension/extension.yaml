@@ -1,0 +1,64 @@
+#                      Minimal Example Extension - SQL
+# ==================================================================================================
+# Dynatrace documentation for the data source: https://docs.dynatrace.com/docs/shortlink/sql-reference
+# For general extension yaml documentation: https://docs.dynatrace.com/docs/shortlink/extension-yaml
+#
+# This is a minimal example of how to ingest data. It is not meant to be comprehensive, but rather
+# provide a useful starting point to creating custom extensions.
+#
+# NOTE: For best results, work with these examples using the VS Code Dynatrace Extensions Add-On.
+# https://marketplace.visualstudio.com/items?itemName=DynatracePlatformExtensions.dynatrace-extensions
+# ==================================================================================================
+
+# Custom extensions must start with the `custom:` prefix.
+name: custom:sql-example
+version: "0.0.1"
+minDynatraceVersion: "1.318.0"
+author:
+  # This can be the name of an organization or an actual name.  
+  name: "Your Name Here"
+featureSetsMetadata:
+  - id: log ingest example
+    isRecommended: true
+    description: "This featureset is used to ingest query data as logs from the `orders` table"
+
+# Define metadata for the metrics that will be ingested.
+metrics:
+  # Its a good practice to name metric keys with a prefix that relates to the extension's name/function
+  - key: sql_example.product_quantity
+    # While not required, metadata is useful for viewing metric descriptions in the UI, and allows for intelligent formatting of units in DQL Tables or dashboard charts for example.  
+    metadata:
+      displayName: Product quantity
+      description: The quantity of products in the products table.
+      # Available units can be browsed with the 'auto-complete' functionality of VS Code using the Dynatrace Extensions Add-On.
+      # This example uses the `Unspecified` unit. But if this metric was gathering disk space usage, the unit could be set to `MegaByte`.
+      unit: Unspecified
+# This node defines the data source that will be used for gathering data. Note that this is using `sqlOracle`, and the syntax is largely the same for the other `sql*` based configurations. See the documentation linked in the header for more information.
+sqlOracle:
+  - group: product queries
+    ingest: metrics
+    # For more details on how to structure SQL queries in an extension, see https://docs.dynatrace.com/docs/shortlink/sql-reference#sql-queries for more details.
+    query: SELECT product_code, count(*) as quantity FROM products
+    metrics:
+      - key: sql_example.product_quantity
+        # The `col` keyword indicates that the value of this metric will be fetched from the `quanitity` column defined in the above query.
+        value: col:quantity
+        type: gauge  
+    dimensions:
+      - key: product_code
+        value: col:product_code
+  - group: log ingest example
+    featureSet: Log Order Ingest
+    interval:
+      minutes : 5
+    ingest: log
+    # The SQL data source can ingest logs from query results as well as metrics. The `content` key ALWAYS mut be included. Additional attributes can be defined as shown below.
+    query: SELECT order_description, product_id FROM orders
+    attributes:
+      - key: content
+        value: col:order_description
+      - key: productID
+        value: col:product_id
+      - key: table
+        # The `const` keyword indicates that this value is not dependent on a column fetched from the query, its some piece of hard-coded data defined within the extension.yaml
+        value: const:orders
